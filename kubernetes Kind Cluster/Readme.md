@@ -5,7 +5,7 @@
 #### Replace ~ with the actual path you clone from repo
 
 ### Commands delete clusters
-kind delete cluster --name gitops-cluster
-kind delete cluster --name dev-cluster
-kind delete cluster --name stage-cluster
+- kind delete cluster --name gitops-cluster
+- kind delete cluster --name dev-cluster
+- kind delete cluster --name stage-cluster
 
