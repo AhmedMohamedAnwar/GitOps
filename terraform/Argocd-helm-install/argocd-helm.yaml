@@ -1,0 +1,36 @@
+global:
+  domain: localhost
+
+configs:
+  params:
+    server.insecure: true        # serve HTTP so localhost:8080 works
+  cm:
+    timeout.reconciliation: 180s
+
+# Single redis is fine locally (see HA section below)
+redis:
+  enabled: true
+redis-ha:
+  enabled: false
+
+controller:
+  replicas: 1
+
+server:
+  replicas: 2
+  service:
+    type: NodePort
+    nodePortHttp: 30080
+    nodePortHttps: 30443
+
+repoServer:
+  replicas: 2
+
+applicationSet:
+  replicas: 2
+
+# Optional: trim what you don't use
+dex:
+  enabled: false
+notifications:
+  enabled: false
